@@ -441,7 +441,8 @@
 
   function start() {
     verdrahten();
-    render();
+    if (Auth.gueltig()) laden(); // gemerkte Sitzung (< 1 Std.) -> sofort abgleichen
+    else render();
     gisVorbereiten();
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       navigator.serviceWorker.register('sw.js').catch(e => console.warn('Service Worker:', e));

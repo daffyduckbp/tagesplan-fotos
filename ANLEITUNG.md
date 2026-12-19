@@ -150,7 +150,9 @@ beim nächsten Öffnen automatisch.
 - Die App darf nur **ihre eigenen** Drive-Dateien sehen (nicht Ihr übriges Drive) und den Kalender
   nur **lesen**.
 - Auf dem Handy werden **keine Fotos** gespeichert oder zwischengespeichert. Gemerkt werden nur
-  „war schon verbunden“ und die ID des Drive-Ordners.
+  „war schon verbunden“, die ID des Drive-Ordners und der Google-Zugang für höchstens eine Stunde
+  (damit ein Neustart der App kein erneutes Verbinden braucht). Danach verfällt er automatisch;
+  „Abmelden“ löscht ihn sofort.
 - Der Ordner wird von der App **nie freigegeben**. Bitte auch selbst nicht freigeben.
 - Fotos, die Sie direkt in Drive (nicht über die App) hochladen, sieht die App nicht.
 - Im Testmodus funktioniert die Anmeldung nur für die eingetragenen Testnutzer – das ist gewollt.

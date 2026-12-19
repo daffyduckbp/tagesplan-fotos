@@ -1,5 +1,7 @@
 // Google-Anmeldung über Google Identity Services (Token-Client).
-// Das Zugriffstoken liegt nur im Arbeitsspeicher, nie in localStorage.
+// Das Zugriffstoken wird für seine Restlaufzeit (max. 1 Stunde) auf dem Gerät gemerkt,
+// damit ein Neustart der App innerhalb dieser Zeit kein erneutes Verbinden braucht.
+// Abgelaufene Tokens werden sofort gelöscht, beim Abmelden ebenfalls.
 'use strict';
 
 const Auth = (() => {
@@ -10,10 +12,22 @@ const Auth = (() => {
   ];
   const MERKER = 'tp.warVerbunden'; // nur "ja/nein", kein Token
 
+  const SITZUNG = 'tp.sitzung'; // {t: Token, a: Ablaufzeit} – höchstens 1 Stunde gültig
+
   let client = null;
   let token = null;
   let ablauf = 0;
   let warte = null; // laufende Anfrage {promise, resolve, reject}
+
+  // Gemerkte Sitzung beim Start übernehmen, falls noch gültig
+  try {
+    const s = JSON.parse(localStorage.getItem(SITZUNG) || 'null');
+    if (s && s.t && Number(s.a) > Date.now() && Number(s.a) - Date.now() <= 3600 * 1000) {
+      token = s.t; ablauf = Number(s.a);
+    } else {
+      localStorage.removeItem(SITZUNG);
+    }
+  } catch (_) { localStorage.removeItem(SITZUNG); }
 
   function clientIdFehlt() {
     return !C.CLIENT_ID || C.CLIENT_ID.includes('HIER-IHRE');
@@ -49,6 +63,7 @@ const Auth = (() => {
     token = r.access_token;
     ablauf = Date.now() + (Number(r.expires_in || 3600) - 60) * 1000;
     localStorage.setItem(MERKER, '1');
+    localStorage.setItem(SITZUNG, JSON.stringify({ t: token, a: ablauf }));
     w.resolve(token);
   }
 
@@ -88,7 +103,7 @@ const Auth = (() => {
     if (token && !gueltig(5 * 60 * 1000) && !warte) anfordern().catch(() => {});
   }
 
-  function verwerfen() { token = null; ablauf = 0; }
+  function verwerfen() { token = null; ablauf = 0; localStorage.removeItem(SITZUNG); }
 
   function abmelden() {
     return new Promise(resolve => {
