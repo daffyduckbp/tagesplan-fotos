@@ -1,6 +1,6 @@
 // Service Worker: speichert NUR die App-Dateien für schnellen Start.
 // Fotos und alle Anfragen an Google laufen nie über diesen Cache.
-const CACHE = 'tagesplan-v1';
+const CACHE = 'tagesplan-v2';
 const DATEIEN = [
   './', 'index.html', 'styles.css', 'config.js', 'manifest.webmanifest',
   'js/util.js', 'js/auth.js', 'js/api.js', 'js/calendar.js', 'js/drive.js', 'js/image.js', 'js/app.js',
@@ -8,7 +8,7 @@ const DATEIEN = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(DATEIEN)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(DATEIEN.map(d => new Request(d, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -29,8 +29,9 @@ self.addEventListener('fetch', e => {
   if (!istApp) return;
 
   // Erst Netz (damit Updates sofort ankommen), ohne Netz aus dem Cache
+  // cache: 'no-cache' -> immer beim Server nachfragen, ob es eine neue Version gibt
   e.respondWith(
-    fetch(req)
+    fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' })
       .then(antwort => {
         if (antwort.ok && antwort.type === 'basic') {
           const kopie = antwort.clone();
