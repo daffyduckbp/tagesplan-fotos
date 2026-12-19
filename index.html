@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style; connect-src 'self' https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#1f4e5f">
+  <title>Tagesplan-Fotos</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="kopf">
+    <h1>Tagesplan-Fotos</h1>
+    <button id="btnAktualisieren" class="icon" aria-label="Aktualisieren" title="Aktualisieren">⟳</button>
+    <button id="btnEinstellungen" class="icon" aria-label="Einstellungen" title="Einstellungen">⚙</button>
+  </header>
+
+  <main id="haupt">
+    <div id="meldung" class="meldung dlg-meldung" hidden></div>
+
+    <div id="verbinden" class="verbinden" hidden>
+      <p id="verbindenText"></p>
+      <button id="btnVerbinden" class="gross primaer">Mit Google verbinden</button>
+    </div>
+
+    <p id="laden" class="laden" hidden>Lade Daten aus Google …</p>
+    <p id="stand" class="stand"></p>
+
+    <section class="bereich rot" aria-labelledby="titelRot">
+      <h2 id="titelRot">Offen</h2>
+      <ul id="listeRot" class="liste"></ul>
+      <p id="leerRot" class="leer" hidden>Keine offenen Tage – alles erledigt.</p>
+    </section>
+
+    <section class="bereich gelb" id="bereichGelb" aria-labelledby="titelGelb" hidden>
+      <h2 id="titelGelb">Nachhaken</h2>
+      <ul id="listeGelb" class="liste"></ul>
+    </section>
+
+    <details class="bereich gruen" id="bereichGruen" hidden>
+      <summary id="titelGruen">Erledigt</summary>
+      <ul id="listeGruen" class="liste"></ul>
+    </details>
+
+    <button id="btnAndererTag" class="gross unten">📷 Foto für anderen Tag</button>
+  </main>
+
+  <!-- Tag bearbeiten -->
+  <dialog id="dlgTag" class="vollbild">
+    <div class="dlg-kopf">
+      <button class="icon" data-schliessen aria-label="Schließen">✕</button>
+      <h2 id="tagTitel"></h2>
+    </div>
+    <div class="dlg-inhalt">
+      <div class="dlg-meldung meldung" hidden></div>
+      <p id="tagDienst" class="dienst"></p>
+      <p id="tagHinweis" class="hinweis" hidden>Bitte zuerst auf der Startseite „Mit Google verbinden“ tippen.</p>
+      <div id="tagFotos"></div>
+
+      <div class="knopfreihe" id="uploadKnoepfe">
+        <label class="gross primaer dateiknopf" id="lblKamera">📷 Foto aufnehmen
+          <input type="file" id="inKamera" accept="image/*" capture="environment" hidden>
+        </label>
+        <label class="gross dateiknopf" id="lblGalerie">🖼 Aus Galerie wählen
+          <input type="file" id="inGalerie" accept="image/*" multiple hidden>
+        </label>
+      </div>
+
+      <div id="fortschritt" class="fortschritt" hidden>
+        <progress id="fortBalken" max="100" value="0"></progress>
+        <p id="fortText"></p>
+      </div>
+
+      <section id="statusBox" class="statusbox" hidden>
+        <h3>Status für diesen Tag</h3>
+        <div class="wahl">
+          <button id="btnOk" class="gross wahlknopf ok" type="button">✔ Alle ok</button>
+          <button id="btnNachhaken" class="gross wahlknopf nach" type="button">⚠ Nachhaken</button>
+        </div>
+        <label class="feld">Notiz (optional)
+          <input id="inNotiz" type="text" maxlength="100" autocomplete="off" placeholder="z. B. Pat. X Rückruf">
+        </label>
+        <button id="btnStatusSpeichern" class="gross primaer" type="button">Status speichern</button>
+      </section>
+
+      <section id="ohneFotoBox" class="ohnefoto" hidden>
+        <button id="btnOhneFoto" class="gross" type="button">Ohne Foto erledigt</button>
+        <p id="ohneFotoInfo" hidden></p>
+        <button id="btnOhneFotoZurueck" class="gross" type="button" hidden>Rückgängig: wieder offen</button>
+      </section>
+    </div>
+  </dialog>
+
+  <!-- Anderer Tag -->
+  <dialog id="dlgAnderer">
+    <h2>Foto für anderen Tag</h2>
+    <label class="feld">Diensttag
+      <input type="date" id="inDatum">
+    </label>
+    <div class="knopfreihe">
+      <button class="gross" data-schliessen type="button">Abbrechen</button>
+      <button id="btnDatumOk" class="gross primaer" type="button">Weiter</button>
+    </div>
+  </dialog>
+
+  <!-- Einstellungen -->
+  <dialog id="dlgEinst" class="vollbild">
+    <div class="dlg-kopf">
+      <button class="icon" data-schliessen aria-label="Schließen">✕</button>
+      <h2>Einstellungen</h2>
+    </div>
+    <div class="dlg-inhalt">
+      <div class="dlg-meldung meldung" hidden></div>
+      <p id="einstStatus"></p>
+      <a id="lnkOrdner" class="gross knopf" target="_blank" rel="noopener" hidden>Ordner in Google Drive öffnen</a>
+      <button id="btnNeuVerknuepfen" class="gross" type="button">Ordner neu verknüpfen</button>
+      <h3>„Ohne Foto erledigt“-Tage</h3>
+      <ul id="listeOhneFoto" class="liste klein"></ul>
+      <button id="btnAbmelden" class="gross gefahr" type="button">Abmelden</button>
+      <p class="klein grau">Tagesplan-Fotos · Version 1.0 · Fotos werden nur in Ihrem Google Drive gespeichert.</p>
+    </div>
+  </dialog>
+
+  <!-- Sicherheitsabfrage -->
+  <dialog id="dlgFrage">
+    <p id="frageText"></p>
+    <div class="knopfreihe">
+      <button id="frageNein" class="gross" type="button">Abbrechen</button>
+      <button id="frageJa" class="gross primaer" type="button">Ja</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" popover="manual"></div>
+
+  <script src="config.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/drive.js"></script>
+  <script src="js/image.js"></script>
+  <script src="js/app.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</body>
+</html>
