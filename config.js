@@ -10,6 +10,11 @@ window.APP_CONFIG = {
   KALENDER_ID: "tm2rpohfr0kke8p78e8qriae7s@group.calendar.google.com",
   ZEITZONE: "Europe/Berlin",
 
+  // Nur Termine, deren Titel dieses Wort enthält, zählen als Dienst
+  // (Groß-/Kleinschreibung egal): Frühdienst, Spätdienst, Notdienst …
+  // Andere Termine im Kalender (z. B. "Körbe Tour") werden ignoriert.
+  DIENST_STICHWORT: "dienst",
+
   // Alles vor diesem Tag gilt als erledigt und wird nie angezeigt.
   STARTDATUM: "2026-11-18",
 

@@ -8,6 +8,7 @@ const Cal = (() => {
   // datum = Starttag in Europe/Berlin; faellig = Dienstende liegt in der Vergangenheit.
   async function dienste() {
     const jetzt = new Date();
+    const stichwort = String(C.DIENST_STICHWORT || '').trim().toLowerCase();
     // zwei Tage Puffer vor dem Startdatum, gefiltert wird danach exakt nach Berliner Datum
     const timeMin = new Date(Date.parse(C.STARTDATUM + 'T00:00:00Z') - 2 * 86400000).toISOString();
     const liste = [];
@@ -29,11 +30,13 @@ const Cal = (() => {
       for (const e of r.items || []) {
         if (e.status === 'cancelled') continue;
         if (!e.start || !e.start.dateTime || !e.end || !e.end.dateTime) continue; // ganztägig -> ignorieren
+        const titel = (e.summary || '').trim();
+        if (stichwort && !titel.toLowerCase().includes(stichwort)) continue;    // kein Dienst (z. B. Körbe Tour)
         const datum = U.berlinDatum(new Date(e.start.dateTime));
         if (datum < C.STARTDATUM) continue;
         liste.push({
           datum,
-          name: (e.summary || 'Dienst').trim(),
+          name: titel || 'Dienst',
           faellig: new Date(e.end.dateTime) <= jetzt
         });
       }
