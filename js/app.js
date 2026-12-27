@@ -26,12 +26,11 @@
     return 'fehlt';
   }
 
-  // Offene Tage = (Alttage ∪ fällige Diensttage) − Tage mit Foto − "ohne Foto erledigt"
+  // Offene Tage = fällige Diensttage − Tage mit Foto − "ohne Foto erledigt"
   function einteilen() {
     const heute = U.heute();
     const tage = new Set();
     const nimm = d => { if (U.istDatum(d) && d >= C.STARTDATUM && d <= heute) tage.add(d); };
-    C.OFFENE_ALTTAGE.forEach(nimm);
     S.faellig.forEach(nimm);
     Object.keys(S.fotos).forEach(nimm);
     Object.keys(S.ohneFoto).forEach(nimm);
@@ -83,6 +82,7 @@
     document.title = rot.length ? `(${rot.length}) Tagesplan-Fotos` : 'Tagesplan-Fotos';
     listeFuellen($('listeRot'), rot);
     $('leerRot').hidden = rot.length > 0;
+    $('bereichRot').hidden = !S.geladen; // ohne Abgleich ist nicht bekannt, was offen ist
 
     $('bereichGelb').hidden = !gelb.length;
     $('titelGelb').textContent = `${gelb.length} nachhaken`;
@@ -100,7 +100,7 @@
     if (Auth.clientIdFehlt()) {
       kasten.hidden = false;
       $('verbindenText').textContent =
-        'Angezeigt werden die offenen Alttage aus config.js. Für Kalender und Drive fehlt noch die Client-ID in config.js (siehe ANLEITUNG.md).';
+        'Für Kalender und Drive fehlt noch die Client-ID in config.js (siehe ANLEITUNG.md).';
       $('btnVerbinden').hidden = true;
     } else if ((!S.geladen || S.loginNoetig) && !S.laedt) {
       kasten.hidden = false;
@@ -108,8 +108,8 @@
       $('verbindenText').textContent = S.geladen
         ? 'Die Google-Sitzung ist abgelaufen. Bitte kurz neu verbinden.'
         : (Auth.warVerbunden()
-          ? 'Bitte kurz mit Google verbinden, um Kalender und Fotos abzugleichen.'
-          : 'Angezeigt werden die offenen Alttage. Verbinden Sie die App mit Google, um Kalender und Fotos abzugleichen.');
+          ? 'Bitte kurz mit Google verbinden, um die offenen Tage zu sehen.'
+          : 'Verbinden Sie die App mit Google, um die offenen Tage zu sehen.');
     } else {
       kasten.hidden = true;
     }

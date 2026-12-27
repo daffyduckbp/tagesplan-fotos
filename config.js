@@ -15,16 +15,14 @@ window.APP_CONFIG = {
   // Andere Termine im Kalender (z. B. "Körbe Tour") werden ignoriert.
   DIENST_STICHWORT: "dienst",
 
+  // Ganztägige Termine mit diesem Wort im Titel gelten als Urlaub: dann wird kein Tagesplan erwartet.
+  // "primary" = Hauptkalender des angemeldeten Google-Kontos ("Privat Julian").
+  // Feiertage in NRW werden ebenfalls ausgenommen. Ein Notdienst zählt immer.
+  URLAUB_STICHWORT: "urlaub",
+  URLAUB_KALENDER_ID: "primary",
+
   // Alles vor diesem Tag gilt als erledigt und wird nie angezeigt.
   STARTDATUM: "2026-11-18",
-
-  // Altbestand (Stand 19.12.2026): diese Tage fehlen noch und erscheinen sofort als offen.
-  OFFENE_ALTTAGE: [
-    "2026-11-18", "2026-11-19", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27",
-    "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04",
-    "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11",
-    "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18"
-  ],
 
   // Google-Drive-Ordner im Hauptverzeichnis
   ORDNER_NAME: "Tagesplan-Fotos",

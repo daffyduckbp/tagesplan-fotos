@@ -1,6 +1,6 @@
 // Service Worker: speichert NUR die App-Dateien für schnellen Start.
 // Fotos und alle Anfragen an Google laufen nie über diesen Cache.
-const CACHE = 'tagesplan-v2';
+const CACHE = 'tagesplan-v3';
 const DATEIEN = [
   './', 'index.html', 'styles.css', 'config.js', 'manifest.webmanifest',
   'js/util.js', 'js/auth.js', 'js/api.js', 'js/calendar.js', 'js/drive.js', 'js/image.js', 'js/app.js',

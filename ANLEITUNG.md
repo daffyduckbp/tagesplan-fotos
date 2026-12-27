@@ -13,7 +13,7 @@ Spätere Adresse der App: **https://daffyduckbp.github.io/tagesplan-fotos/**
 | Datei | Zweck |
 |---|---|
 | `index.html`, `styles.css`, `js/…` | die App selbst |
-| `config.js` | Ihre Einstellungen (Client-ID, Kalender, Alttage) |
+| `config.js` | Ihre Einstellungen (Client-ID, Kalender) |
 | `manifest.webmanifest`, `sw.js`, `icons/` | damit sich die App wie eine echte App installieren lässt |
 | `server.js` | kleiner Testserver nur für Ihren PC |
 
@@ -27,7 +27,7 @@ Spätere Adresse der App: **https://daffyduckbp.github.io/tagesplan-fotos/**
 3. Tippen Sie `node server.js` und drücken Sie **Enter**.
    Es erscheint: *Tagesplan-Fotos läuft: http://localhost:8000*. Das Fenster offen lassen.
 4. Öffnen Sie Chrome und geben Sie oben ein: `http://localhost:8000`
-5. **Prüfung:** Oben steht rot **„22 offen“**, darunter die Tage vom Mi., 18.11.2026 bis Fr., 18.12.2026.
+5. **Prüfung:** Die App öffnet sich. Offene Tage zeigt sie erst nach dem Verbinden mit Google.
 6. Zum Beenden des Servers im PowerShell-Fenster **Strg + C** drücken.
 
 Solange noch keine Client-ID eingetragen ist, zeigt die App einen Hinweis. Das ist richtig so.
@@ -96,6 +96,8 @@ und in dessen Drive die Fotos landen sollen.
    - In Google Drive gibt es jetzt den Ordner **Tagesplan-Fotos**.
    - Bei den Tagen stehen die Dienstnamen aus dem Kalender.
    - Neue Diensttage seit dem 18.11. tauchen auf, sobald der Dienst vorbei ist.
+   - Urlaubstage (ganztägiger Termin mit „Urlaub“ im Titel, in Ihrem Hauptkalender oder in
+     „Arbeit Julian“) und Feiertage in NRW werden ausgelassen. Ein Notdienst zählt immer.
 6. Probe: einen Tag antippen → **Aus Galerie wählen** → ein beliebiges Bild → nach dem Upload
    **Alle ok** → **Status speichern**. Der Tag wandert nach unten zu „erledigt“.
    (Das Testbild danach in Drive löschen; der Tag wird beim nächsten Aktualisieren wieder rot.)
@@ -107,7 +109,7 @@ und in dessen Drive die Fotos landen sollen.
 Ihr PC ist bereits mit dem GitHub-Konto `daffyduckbp` angemeldet. Am einfachsten erledigt
 Claude diesen Teil für Sie (Repository `tagesplan-fotos` anlegen, hochladen, Pages einschalten).
 Wichtig: Das Repository ist **öffentlich** (kostenlose GitHub Pages verlangen das). Sichtbar sind
-damit der Programmcode, die Client-ID, die Kalender-ID und die Daten der Alttage – **keine Fotos,
+damit der Programmcode, die Client-ID und die Kalender-ID – **keine Fotos,
 keine Patientendaten**. Die Kalender-ID allein gibt niemandem Zugriff auf Ihren Kalender.
 
 Von Hand ginge es so:
@@ -127,7 +129,7 @@ beim nächsten Öffnen automatisch.
 ## Teil 5 – App auf dem Pixel 8a installieren
 
 1. Auf dem Pixel **Chrome** öffnen und eingeben: `daffyduckbp.github.io/tagesplan-fotos`
-2. Prüfen: „22 offen“ (bzw. die aktuelle Zahl) wird angezeigt.
+2. Prüfen: Die App mit dem Knopf **Mit Google verbinden** wird angezeigt.
 3. Oben rechts auf **⋮** (drei Punkte) tippen → **Zum Startbildschirm hinzufügen**
    (oder **App installieren**) → **Installieren**.
 4. Auf dem Startbildschirm erscheint das Symbol **Tagesplan**. Ab jetzt immer darüber öffnen.
